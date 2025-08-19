@@ -1,0 +1,133 @@
+{
+  "timeframe_parameters": {
+    "M1": {
+      "description": "超短线交易",
+      "atr_multiplier": 1.5,
+      "risk_reward_ratio": 1.5,
+      "max_holding_time": 2,
+      "signal_threshold": 0.7,
+      "llm_weight": 0.3,
+      "volume_threshold": 1.2,
+      "breakout_threshold": 0.0005,
+      "trend_strength_threshold": 0.5,
+      "max_positions": 2,
+      "stop_loss_atr": 1.0,
+      "take_profit_atr": 2.0
+    },
+    "M5": {
+      "description": "短线交易",
+      "atr_multiplier": 1.8,
+      "risk_reward_ratio": 1.8,
+      "max_holding_time": 4,
+      "signal_threshold": 0.65,
+      "llm_weight": 0.35,
+      "volume_threshold": 1.1,
+      "breakout_threshold": 0.0008,
+      "trend_strength_threshold": 0.55,
+      "max_positions": 2,
+      "stop_loss_atr": 1.2,
+      "take_profit_atr": 2.2
+    },
+    "M15": {
+      "description": "中短线交易",
+      "atr_multiplier": 2.0,
+      "risk_reward_ratio": 2.0,
+      "max_holding_time": 8,
+      "signal_threshold": 0.6,
+      "llm_weight": 0.4,
+      "volume_threshold": 1.0,
+      "breakout_threshold": 0.001,
+      "trend_strength_threshold": 0.6,
+      "max_positions": 3,
+      "stop_loss_atr": 1.5,
+      "take_profit_atr": 3.0
+    },
+    "M30": {
+      "description": "中长线交易",
+      "atr_multiplier": 2.2,
+      "risk_reward_ratio": 2.2,
+      "max_holding_time": 12,
+      "signal_threshold": 0.55,
+      "llm_weight": 0.45,
+      "volume_threshold": 0.9,
+      "breakout_threshold": 0.0012,
+      "trend_strength_threshold": 0.65,
+      "max_positions": 3,
+      "stop_loss_atr": 1.8,
+      "take_profit_atr": 4.0
+    },
+    "H1": {
+      "description": "长线交易",
+      "atr_multiplier": 2.5,
+      "risk_reward_ratio": 2.5,
+      "max_holding_time": 24,
+      "signal_threshold": 0.5,
+      "llm_weight": 0.5,
+      "volume_threshold": 0.8,
+      "breakout_threshold": 0.0015,
+      "trend_strength_threshold": 0.7,
+      "max_positions": 4,
+      "stop_loss_atr": 2.0,
+      "take_profit_atr": 5.0
+    },
+    "H4": {
+      "description": "超长线交易",
+      "atr_multiplier": 3.0,
+      "risk_reward_ratio": 3.0,
+      "max_holding_time": 48,
+      "signal_threshold": 0.45,
+      "llm_weight": 0.6,
+      "volume_threshold": 0.7,
+      "breakout_threshold": 0.002,
+      "trend_strength_threshold": 0.75,
+      "max_positions": 5,
+      "stop_loss_atr": 2.5,
+      "take_profit_atr": 7.5
+    },
+    "D1": {
+      "description": "日线交易",
+      "atr_multiplier": 3.5,
+      "risk_reward_ratio": 3.5,
+      "max_holding_time": 168,
+      "signal_threshold": 0.4,
+      "llm_weight": 0.7,
+      "volume_threshold": 0.6,
+      "breakout_threshold": 0.003,
+      "trend_strength_threshold": 0.8,
+      "max_positions": 6,
+      "stop_loss_atr": 3.0,
+      "take_profit_atr": 10.5
+    }
+  },
+  "adaptive_parameters": {
+    "volatility_adjustment": {
+      "low_volatility": {
+        "atr_multiplier_factor": 0.8,
+        "risk_reward_factor": 0.9,
+        "signal_threshold_factor": 1.1
+      },
+      "normal_volatility": {
+        "atr_multiplier_factor": 1.0,
+        "risk_reward_factor": 1.0,
+        "signal_threshold_factor": 1.0
+      },
+      "high_volatility": {
+        "atr_multiplier_factor": 1.2,
+        "risk_reward_factor": 1.1,
+        "signal_threshold_factor": 0.9
+      }
+    },
+    "market_condition_adjustment": {
+      "trending_market": {
+        "llm_weight_factor": 1.1,
+        "trend_strength_threshold_factor": 0.9,
+        "max_holding_time_factor": 1.2
+      },
+      "ranging_market": {
+        "llm_weight_factor": 0.9,
+        "trend_strength_threshold_factor": 1.1,
+        "max_holding_time_factor": 0.8
+      }
+    }
+  }
+}

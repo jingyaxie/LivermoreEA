@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # 轻量级API服务
+  api_lightweight:
+    build:
+      context: .
+      dockerfile: Dockerfile.lightweight
+    container_name: livermoreea_api_lightweight
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LOG_LEVEL=WARNING
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./config:/app/config
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  # 简化的Nginx (可选)
+  nginx_lightweight:
+    image: nginx:alpine
+    container_name: livermoreea_nginx_lightweight
+    volumes:
+      - ./nginx/nginx.lightweight.conf:/etc/nginx/nginx.conf
+      - ./logs/nginx:/var/log/nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - api_lightweight
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+
+volumes:
+  data:
+
+networks:
+  default:
+    driver: bridge

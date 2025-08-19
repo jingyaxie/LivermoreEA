@@ -1,0 +1,67 @@
+mt5-jgxw1/
+├── README.md                           # 项目说明文档
+├── 技术设计文档.md                      # 技术设计文档
+├── requirements.txt                    # Python依赖
+├── config/
+│   ├── settings.json                   # 主配置文件
+│   ├── timeframe_config.json          # 时间周期配置
+│   └── risk_config.json               # 风控配置
+├── src/
+│   ├── mql5/
+│   │   ├── Experts/
+│   │   │   ├── LivermoreEA.mq5        # 主EA文件
+│   │   │   ├── LivermoreEA.mqh        # EA头文件
+│   │   │   └── LivermoreEA.ex5        # 编译后的EA
+│   │   ├── Include/
+│   │   │   ├── StrategyEngine.mqh     # 策略引擎
+│   │   │   ├── RiskManager.mqh        # 风控管理器
+│   │   │   ├── SignalGenerator.mqh    # 信号生成器
+│   │   │   ├── OrderManager.mqh       # 订单管理器
+│   │   │   ├── ParameterManager.mqh   # 参数管理器
+│   │   │   └── ReportGenerator.mqh    # 报告生成器
+│   │   └── Scripts/
+│   │       └── Backtest.mq5           # 回测脚本
+│   ├── python/
+│   │   ├── llm_integration/
+│   │   │   ├── __init__.py
+│   │   │   ├── llm_predictor.py       # LLM预测器
+│   │   │   ├── api_client.py          # API客户端
+│   │   │   └── signal_processor.py    # 信号处理器
+│   │   ├── data_analysis/
+│   │   │   ├── __init__.py
+│   │   │   ├── market_data.py         # 市场数据分析
+│   │   │   ├── technical_analysis.py  # 技术分析
+│   │   │   └── pattern_recognition.py # 模式识别
+│   │   ├── risk_management/
+│   │   │   ├── __init__.py
+│   │   │   ├── risk_calculator.py     # 风险计算器
+│   │   │   ├── position_sizer.py      # 仓位计算器
+│   │   │   └── stop_loss_manager.py   # 止损管理器
+│   │   ├── utils/
+│   │   │   ├── __init__.py
+│   │   │   ├── logger.py              # 日志工具
+│   │   │   ├── config_loader.py       # 配置加载器
+│   │   │   └── database.py            # 数据库工具
+│   │   └── main.py                    # Python主程序
+│   └── tests/
+│       ├── test_strategy.py           # 策略测试
+│       ├── test_risk_management.py    # 风控测试
+│       └── test_llm_integration.py    # LLM集成测试
+├── data/
+│   ├── historical/                     # 历史数据
+│   ├── logs/                          # 日志文件
+│   └── reports/                       # 报告文件
+├── docs/
+│   ├── api_documentation.md           # API文档
+│   ├── deployment_guide.md            # 部署指南
+│   └── user_manual.md                 # 用户手册
+└── deployment/
+    ├── docker/
+    │   ├── Dockerfile                 # Docker配置
+    │   └── docker-compose.yml         # Docker编排
+    ├── scripts/
+    │   ├── install.sh                 # 安装脚本
+    │   ├── start.sh                   # 启动脚本
+    │   └── backup.sh                  # 备份脚本
+    └── config/
+        └── production.json            # 生产环境配置

@@ -1,0 +1,66 @@
+{
+  "ea_settings": {
+    "name": "LivermoreEA",
+    "version": "1.0.0",
+    "author": "Trading System",
+    "description": "基于利弗莫尔价格行为的MT5 EA，集成LLM预测",
+    "symbol": "XAUUSD",
+    "magic_number": 123456,
+    "slippage": 3,
+    "max_spread": 50
+  },
+  "trading_settings": {
+    "enable_trading": true,
+    "enable_buy": true,
+    "enable_sell": true,
+    "max_positions": 3,
+    "max_daily_trades": 10,
+    "min_volume": 0.01,
+    "max_volume": 10.0
+  },
+  "timeframes": {
+    "primary": "H1",
+    "secondary": ["M15", "M30", "H4"],
+    "analysis": ["M5", "M15", "M30", "H1", "H4", "D1"]
+  },
+  "llm_settings": {
+    "enable_llm": true,
+    "api_url": "http://localhost:8000/api/predict",
+    "api_key": "your_api_key_here",
+    "timeout": 30,
+    "retry_attempts": 3,
+    "weight": 0.4
+  },
+  "risk_settings": {
+    "max_risk_per_trade": 0.01,
+    "max_daily_risk": 0.02,
+    "max_drawdown": 0.05,
+    "min_risk_reward": 2.0,
+    "max_holding_time": 48,
+    "enable_trailing_stop": true,
+    "trailing_distance": 20
+  },
+  "technical_settings": {
+    "atr_period": 14,
+    "atr_multiplier": 2.0,
+    "rsi_period": 14,
+    "rsi_overbought": 70,
+    "rsi_oversold": 30,
+    "ma_fast": 10,
+    "ma_slow": 20,
+    "volume_period": 20
+  },
+  "pattern_settings": {
+    "support_resistance_period": 20,
+    "breakout_threshold": 0.001,
+    "trend_strength_threshold": 0.6,
+    "reversal_confidence": 0.7,
+    "volume_confirmation": true
+  },
+  "notification_settings": {
+    "enable_email": false,
+    "enable_push": false,
+    "enable_logging": true,
+    "log_level": "INFO"
+  }
+}

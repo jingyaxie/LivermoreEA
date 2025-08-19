@@ -1,0 +1,305 @@
+{
+  "currency_pairs": {
+    "XAUUSD": {
+      "enabled": true,
+      "priority": 1,
+      "description": "黄金美元 - 最适合利弗莫尔策略",
+      
+      "strategy_settings": {
+        "atr_period": 14,
+        "atr_multiplier": 2.0,
+        "support_resistance_period": 20,
+        "breakout_threshold": 0.001,
+        "trend_strength_threshold": 0.6,
+        "volume_confirmation": true
+      },
+      
+      "risk_settings": {
+        "max_position_size": 0.05,
+        "max_daily_risk": 0.02,
+        "stop_loss_pips": 25,
+        "take_profit_pips": 75,
+        "trailing_stop": true,
+        "trailing_distance": 20
+      },
+      
+      "llm_settings": {
+        "weight": 0.4,
+        "min_confidence": 0.6,
+        "analysis_factors": [
+          "geopolitical_events",
+          "inflation_data",
+          "dollar_index",
+          "central_bank_policy",
+          "market_sentiment"
+        ]
+      },
+      
+      "timeframes": {
+        "primary": "H1",
+        "secondary": ["M15", "H4"],
+        "analysis": ["M5", "M15", "H1", "H4", "D1"]
+      },
+      
+      "trading_hours": {
+        "london_session": "14:00-22:00 GMT",
+        "new_york_session": "13:00-21:00 EST",
+        "avoid_asia_session": true
+      }
+    },
+    
+    "EURUSD": {
+      "enabled": true,
+      "priority": 2,
+      "description": "欧元美元 - 流动性最佳",
+      
+      "strategy_settings": {
+        "atr_period": 14,
+        "atr_multiplier": 1.8,
+        "support_resistance_period": 18,
+        "breakout_threshold": 0.0008,
+        "trend_strength_threshold": 0.65,
+        "volume_confirmation": true
+      },
+      
+      "risk_settings": {
+        "max_position_size": 0.03,
+        "max_daily_risk": 0.015,
+        "stop_loss_pips": 20,
+        "take_profit_pips": 60,
+        "trailing_stop": true,
+        "trailing_distance": 15
+      },
+      
+      "llm_settings": {
+        "weight": 0.35,
+        "min_confidence": 0.65,
+        "analysis_factors": [
+          "ecb_policy",
+          "eurozone_economy",
+          "us_economy",
+          "interest_rate_differentials",
+          "political_events"
+        ]
+      },
+      
+      "timeframes": {
+        "primary": "H1",
+        "secondary": ["M15", "H4"],
+        "analysis": ["M5", "M15", "H1", "H4", "D1"]
+      },
+      
+      "trading_hours": {
+        "london_session": "14:00-22:00 GMT",
+        "new_york_session": "13:00-21:00 EST",
+        "avoid_asia_session": true
+      }
+    },
+    
+    "GBPUSD": {
+      "enabled": true,
+      "priority": 3,
+      "description": "英镑美元 - 高波动性适合趋势交易",
+      
+      "strategy_settings": {
+        "atr_period": 14,
+        "atr_multiplier": 2.2,
+        "support_resistance_period": 22,
+        "breakout_threshold": 0.0012,
+        "trend_strength_threshold": 0.7,
+        "volume_confirmation": true
+      },
+      
+      "risk_settings": {
+        "max_position_size": 0.02,
+        "max_daily_risk": 0.01,
+        "stop_loss_pips": 30,
+        "take_profit_pips": 90,
+        "trailing_stop": true,
+        "trailing_distance": 25
+      },
+      
+      "llm_settings": {
+        "weight": 0.3,
+        "min_confidence": 0.7,
+        "analysis_factors": [
+          "boe_policy",
+          "uk_economy",
+          "brexit_developments",
+          "political_events",
+          "market_sentiment"
+        ]
+      },
+      
+      "timeframes": {
+        "primary": "H1",
+        "secondary": ["M15", "H4"],
+        "analysis": ["M5", "M15", "H1", "H4", "D1"]
+      },
+      
+      "trading_hours": {
+        "london_session": "14:00-22:00 GMT",
+        "new_york_session": "13:00-21:00 EST",
+        "avoid_asia_session": true
+      }
+    },
+    
+    "USDJPY": {
+      "enabled": true,
+      "priority": 4,
+      "description": "美元日元 - 流动性好但假突破多",
+      
+      "strategy_settings": {
+        "atr_period": 14,
+        "atr_multiplier": 1.5,
+        "support_resistance_period": 25,
+        "breakout_threshold": 0.0006,
+        "trend_strength_threshold": 0.75,
+        "volume_confirmation": true
+      },
+      
+      "risk_settings": {
+        "max_position_size": 0.015,
+        "max_daily_risk": 0.008,
+        "stop_loss_pips": 25,
+        "take_profit_pips": 75,
+        "trailing_stop": true,
+        "trailing_distance": 20
+      },
+      
+      "llm_settings": {
+        "weight": 0.25,
+        "min_confidence": 0.75,
+        "analysis_factors": [
+          "boj_policy",
+          "japanese_economy",
+          "us_economy",
+          "risk_sentiment",
+          "intervention_risk"
+        ]
+      },
+      
+      "timeframes": {
+        "primary": "H1",
+        "secondary": ["M15", "H4"],
+        "analysis": ["M5", "M15", "H1", "H4", "D1"]
+      },
+      
+      "trading_hours": {
+        "london_session": "14:00-22:00 GMT",
+        "new_york_session": "13:00-21:00 EST",
+        "tokyo_session": "00:00-08:00 GMT"
+      }
+    },
+    
+    "AUDUSD": {
+      "enabled": true,
+      "priority": 5,
+      "description": "澳元美元 - 商品货币，波动中等",
+      
+      "strategy_settings": {
+        "atr_period": 14,
+        "atr_multiplier": 1.8,
+        "support_resistance_period": 20,
+        "breakout_threshold": 0.001,
+        "trend_strength_threshold": 0.65,
+        "volume_confirmation": true
+      },
+      
+      "risk_settings": {
+        "max_position_size": 0.01,
+        "max_daily_risk": 0.005,
+        "stop_loss_pips": 30,
+        "take_profit_pips": 90,
+        "trailing_stop": true,
+        "trailing_distance": 25
+      },
+      
+      "llm_settings": {
+        "weight": 0.2,
+        "min_confidence": 0.7,
+        "analysis_factors": [
+          "rba_policy",
+          "australian_economy",
+          "commodity_prices",
+          "china_economy",
+          "risk_sentiment"
+        ]
+      },
+      
+      "timeframes": {
+        "primary": "H1",
+        "secondary": ["M15", "H4"],
+        "analysis": ["M5", "M15", "H1", "H4", "D1"]
+      },
+      
+      "trading_hours": {
+        "sydney_session": "22:00-06:00 GMT",
+        "london_session": "14:00-22:00 GMT",
+        "new_york_session": "13:00-21:00 EST"
+      }
+    }
+  },
+  
+  "portfolio_settings": {
+    "max_total_positions": 0.20,
+    "max_positions_per_pair": 3,
+    "correlation_limit": 0.7,
+    "diversification": {
+      "max_single_pair_weight": 0.5,
+      "min_pairs": 2,
+      "max_pairs": 5
+    }
+  },
+  
+  "market_conditions": {
+    "high_volatility": {
+      "reduce_position_size": 0.5,
+      "increase_stop_loss": 1.5,
+      "disable_new_positions": false
+    },
+    "low_volatility": {
+      "increase_position_size": 1.2,
+      "decrease_stop_loss": 0.8,
+      "enable_scalping": true
+    },
+    "news_events": {
+      "disable_trading_before": 30,
+      "disable_trading_after": 60,
+      "affected_pairs": ["EURUSD", "GBPUSD", "USDJPY"]
+    }
+  },
+  
+  "performance_targets": {
+    "XAUUSD": {
+      "monthly_return": 0.05,
+      "max_drawdown": 0.15,
+      "win_rate": 0.55,
+      "profit_factor": 1.5
+    },
+    "EURUSD": {
+      "monthly_return": 0.03,
+      "max_drawdown": 0.12,
+      "win_rate": 0.52,
+      "profit_factor": 1.4
+    },
+    "GBPUSD": {
+      "monthly_return": 0.04,
+      "max_drawdown": 0.10,
+      "win_rate": 0.50,
+      "profit_factor": 1.6
+    },
+    "USDJPY": {
+      "monthly_return": 0.025,
+      "max_drawdown": 0.08,
+      "win_rate": 0.48,
+      "profit_factor": 1.3
+    },
+    "AUDUSD": {
+      "monthly_return": 0.02,
+      "max_drawdown": 0.06,
+      "win_rate": 0.45,
+      "profit_factor": 1.2
+    }
+  }
+}

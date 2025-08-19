@@ -1,0 +1,148 @@
+{
+  "account_risk_limits": {
+    "max_drawdown": 0.05,
+    "max_daily_loss": 0.02,
+    "max_weekly_loss": 0.05,
+    "max_monthly_loss": 0.10,
+    "max_position_size": 0.20,
+    "max_correlation_exposure": 0.30
+  },
+  "trade_risk_limits": {
+    "max_risk_per_trade": 0.01,
+    "max_risk_per_day": 0.02,
+    "min_risk_reward_ratio": 2.0,
+    "max_consecutive_losses": 5,
+    "max_holding_time_hours": 48,
+    "max_slippage_points": 10
+  },
+  "market_risk_limits": {
+    "max_spread_points": 50,
+    "min_volume_threshold": 100,
+    "max_volatility_threshold": 0.05,
+    "news_event_buffer_minutes": 30,
+    "weekend_trading": false,
+    "holiday_trading": false
+  },
+  "position_sizing": {
+    "method": "kelly_criterion",
+    "kelly_fraction": 0.25,
+    "fixed_risk_percentage": 0.01,
+    "volatility_adjusted": true,
+    "account_balance_factor": 0.02,
+    "max_position_value": 10000
+  },
+  "stop_loss_settings": {
+    "method": "atr_based",
+    "atr_multiplier": 2.0,
+    "fixed_points": 50,
+    "percentage_based": 0.02,
+    "trailing_stop": {
+      "enabled": true,
+      "activation_distance": 20,
+      "trailing_distance": 15,
+      "step_size": 5
+    },
+    "breakeven_stop": {
+      "enabled": true,
+      "activation_distance": 30,
+      "breakeven_distance": 5
+    }
+  },
+  "take_profit_settings": {
+    "method": "risk_reward_based",
+    "fixed_risk_reward": 2.0,
+    "dynamic_targets": {
+      "enabled": true,
+      "target1_ratio": 1.5,
+      "target2_ratio": 2.5,
+      "target3_ratio": 4.0,
+      "partial_close_percentages": [0.3, 0.3, 0.4]
+    },
+    "time_based_exit": {
+      "enabled": true,
+      "max_holding_time": 48,
+      "time_decay_factor": 0.1
+    }
+  },
+  "correlation_risk": {
+    "max_correlated_positions": 2,
+    "correlation_threshold": 0.7,
+    "correlation_lookback_period": 20,
+    "diversification_required": true
+  },
+  "volatility_filters": {
+    "min_atr_threshold": 0.5,
+    "max_atr_threshold": 5.0,
+    "volatility_regime_detection": {
+      "enabled": true,
+      "low_volatility_threshold": 0.3,
+      "high_volatility_threshold": 3.0,
+      "regime_adjustment_factors": {
+        "low_volatility": {
+          "position_size_factor": 0.8,
+          "stop_loss_factor": 1.2,
+          "signal_threshold_factor": 1.1
+        },
+        "normal_volatility": {
+          "position_size_factor": 1.0,
+          "stop_loss_factor": 1.0,
+          "signal_threshold_factor": 1.0
+        },
+        "high_volatility": {
+          "position_size_factor": 0.6,
+          "stop_loss_factor": 0.8,
+          "signal_threshold_factor": 0.9
+        }
+      }
+    }
+  },
+  "market_condition_filters": {
+    "trend_strength_filter": {
+      "enabled": true,
+      "min_trend_strength": 0.6,
+      "trend_confirmation_period": 3
+    },
+    "volume_filter": {
+      "enabled": true,
+      "min_volume_ratio": 0.8,
+      "volume_confirmation_required": true
+    },
+    "spread_filter": {
+      "enabled": true,
+      "max_spread_ratio": 0.001,
+      "spread_check_frequency": 5
+    },
+    "time_filter": {
+      "enabled": true,
+      "trading_hours": {
+        "start": "08:00",
+        "end": "22:00"
+      },
+      "avoid_news_events": true,
+      "avoid_weekends": true
+    }
+  },
+  "emergency_stops": {
+    "max_daily_loss_trigger": 0.015,
+    "max_consecutive_losses_trigger": 3,
+    "max_drawdown_trigger": 0.03,
+    "emergency_stop_action": "close_all_positions",
+    "cooldown_period_hours": 24
+  },
+  "risk_monitoring": {
+    "real_time_monitoring": true,
+    "alert_thresholds": {
+      "drawdown_warning": 0.03,
+      "daily_loss_warning": 0.015,
+      "consecutive_losses_warning": 3
+    },
+    "reporting_frequency": "hourly",
+    "risk_metrics_tracking": [
+      "sharpe_ratio",
+      "max_drawdown",
+      "win_rate",
+      "profit_factor",
+      "average_win_loss_ratio"
+    ]
+  }
+}

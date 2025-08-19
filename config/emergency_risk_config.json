@@ -1,0 +1,229 @@
+{
+  "emergency_risk_control": {
+    "enabled": true,
+    "description": "紧急风险控制配置 - 防止爆仓的最后防线",
+    
+    "account_level_protection": {
+      "max_drawdown_limit": {
+        "warning_level": 0.10,
+        "reduce_position_level": 0.15,
+        "stop_trading_level": 0.20,
+        "close_all_level": 0.25,
+        "description": "账户最大回撤限制 (百分比)"
+      },
+      
+      "daily_loss_limit": {
+        "max_daily_loss": 0.02,
+        "max_consecutive_loss_days": 3,
+        "monthly_loss_limit": 0.10,
+        "description": "每日和月度损失限制"
+      },
+      
+      "position_size_limits": {
+        "max_single_position": 0.05,
+        "max_total_positions": 0.20,
+        "max_leverage": 10,
+        "description": "仓位大小限制"
+      }
+    },
+    
+    "trade_level_protection": {
+      "stop_loss_settings": {
+        "max_loss_per_trade": 0.01,
+        "max_loss_per_day": 0.02,
+        "trailing_stop_enabled": true,
+        "trailing_distance": 20,
+        "description": "止损设置"
+      },
+      
+      "time_based_protection": {
+        "max_holding_time": 48,
+        "force_close_after_hours": true,
+        "avoid_news_times": true,
+        "description": "时间相关保护"
+      },
+      
+      "signal_quality_filters": {
+        "min_llm_confidence": 0.6,
+        "min_technical_confidence": 0.7,
+        "require_multiple_confirmations": true,
+        "description": "信号质量过滤"
+      }
+    },
+    
+    "emergency_stop_conditions": {
+      "automatic_stop_triggers": {
+        "consecutive_losses": 5,
+        "single_day_loss": 0.03,
+        "system_error_duration": 300,
+        "network_timeout": 60,
+        "description": "自动停止触发条件"
+      },
+      
+      "manual_stop_options": {
+        "emergency_stop_button": true,
+        "partial_stop_enabled": true,
+        "reduce_position_mode": true,
+        "description": "手动停止选项"
+      },
+      
+      "recovery_procedures": {
+        "risk_assessment_required": true,
+        "parameter_adjustment": true,
+        "gradual_restart": true,
+        "description": "恢复程序"
+      }
+    },
+    
+    "market_condition_filters": {
+      "volatility_filters": {
+        "max_spread": 50,
+        "max_volatility": 0.05,
+        "avoid_high_volatility": true,
+        "description": "波动性过滤"
+      },
+      
+      "time_filters": {
+        "avoid_news_releases": true,
+        "avoid_weekend_gaps": true,
+        "avoid_low_liquidity_hours": true,
+        "description": "时间过滤"
+      },
+      
+      "correlation_filters": {
+        "max_correlated_positions": 2,
+        "avoid_opposite_positions": true,
+        "description": "相关性过滤"
+      }
+    },
+    
+    "llm_risk_mitigation": {
+      "prediction_validation": {
+        "require_technical_confirmation": true,
+        "min_prediction_confidence": 0.6,
+        "max_prediction_frequency": 10,
+        "description": "LLM预测验证"
+      },
+      
+      "fallback_mechanisms": {
+        "use_technical_only_on_llm_failure": true,
+        "disable_llm_on_high_volatility": true,
+        "manual_override_enabled": true,
+        "description": "备用机制"
+      },
+      
+      "cost_control": {
+        "max_daily_llm_calls": 100,
+        "max_monthly_llm_cost": 50,
+        "description": "LLM成本控制"
+      }
+    },
+    
+    "monitoring_and_alerts": {
+      "real_time_monitoring": {
+        "account_balance_check": 60,
+        "position_monitoring": 30,
+        "risk_level_calculation": 60,
+        "description": "实时监控设置"
+      },
+      
+      "alert_settings": {
+        "email_alerts": true,
+        "push_notifications": true,
+        "sms_alerts": false,
+        "alert_thresholds": {
+          "drawdown_warning": 0.10,
+          "daily_loss_warning": 0.015,
+          "consecutive_loss_warning": 3
+        },
+        "description": "警报设置"
+      },
+      
+      "logging_and_reporting": {
+        "detailed_logging": true,
+        "daily_risk_report": true,
+        "weekly_performance_report": true,
+        "description": "日志和报告"
+      }
+    },
+    
+    "backup_and_recovery": {
+      "data_backup": {
+        "backup_frequency": 3600,
+        "backup_retention_days": 30,
+        "cloud_backup_enabled": false,
+        "description": "数据备份"
+      },
+      
+      "system_recovery": {
+        "auto_restart_on_failure": true,
+        "graceful_shutdown": true,
+        "state_recovery": true,
+        "description": "系统恢复"
+      }
+    },
+    
+    "compliance_and_audit": {
+      "trade_logging": {
+        "log_all_trades": true,
+        "log_all_decisions": true,
+        "log_all_risk_events": true,
+        "description": "交易日志"
+      },
+      
+      "audit_trail": {
+        "maintain_audit_trail": true,
+        "audit_retention_days": 365,
+        "description": "审计跟踪"
+      }
+    }
+  },
+  
+  "risk_calculator": {
+    "position_size_calculation": {
+      "method": "kelly_criterion",
+      "max_risk_per_trade": 0.01,
+      "account_balance": 10000,
+      "stop_loss_pips": 50,
+      "pip_value": 1.0,
+      "description": "仓位大小计算"
+    },
+    
+    "risk_reward_ratio": {
+      "minimum_ratio": 2.0,
+      "target_ratio": 3.0,
+      "description": "风险收益比"
+    },
+    
+    "portfolio_risk": {
+      "max_portfolio_risk": 0.05,
+      "correlation_adjustment": true,
+      "description": "组合风险"
+    }
+  },
+  
+  "stress_test_scenarios": {
+    "black_swan_event": {
+      "scenario": "重大地缘政治事件",
+      "gold_volatility": 0.15,
+      "max_drawdown": 0.50,
+      "recovery_time_months": 18,
+      "description": "黑天鹅事件压力测试"
+    },
+    
+    "market_crash": {
+      "scenario": "市场崩盘",
+      "gold_volatility": 0.10,
+      "max_drawdown": 0.35,
+      "recovery_time_months": 12,
+      "description": "市场崩盘压力测试"
+    },
+    
+    "system_failure": {
+      "scenario": "系统故障",
+      "max_drawdown": 0.25,
+      "recovery_time_days": 7,
+      "description": "系统故障压力测试"
+    }
+  }
+}
